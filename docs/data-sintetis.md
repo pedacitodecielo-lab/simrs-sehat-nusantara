@@ -77,5 +77,3 @@ Ada juga pasien berbeda yang kebetulan bernama sama (40 pasien). Ini disengaja, 
 ## Batasan
 
 - Kolom `Keterangan` di file kunjungan adalah terjemahan bebas dari deskripsi Synthea (78 istilah, lihat [`scripts/terjemahan_keterangan.csv`](../scripts/terjemahan_keterangan.csv)), bukan kode diagnosis. Koding ICD-10 baru dibuat di sistem baru (TO-BE).
-- Volumenya jauh lebih kecil dari rumah sakit tipe B sungguhan, yang melayani puluhan ribu pasien per tahun.
-- Data Synthea memakai pola penyakit penduduk Amerika Serikat, jadi tidak mewakili pola penyakit di Indonesia.
