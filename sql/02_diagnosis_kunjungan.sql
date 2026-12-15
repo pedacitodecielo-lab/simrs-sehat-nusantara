@@ -1,6 +1,6 @@
 -- Simulated implementation / case study
 -- Diagnosis pasien rawat jalan pada satu tanggal. Hanya membaca, tidak mengubah data.
--- Ganti @tanggal dengan tanggal yang ditanyakan, misalnya CURDATE() - INTERVAL 1 DAY untuk kemarin.
+-- Ganti @tanggal dengan tanggal lain, misalnya CURDATE() - INTERVAL 1 DAY untuk kemarin.
 SET @tanggal = (SELECT MAX(r.tgl_registrasi) FROM reg_periksa r JOIN diagnosa_pasien d ON d.no_rawat = r.no_rawat
                 WHERE r.status_lanjut = 'Ralan');
 

@@ -70,7 +70,7 @@ Jenis masalah yang sengaja disisipkan:
 - **Register:** NIK kosong, NIK tersimpan sebagai angka (di Excel tampil seperti 3,27E+15), pasien terdaftar dua kali dengan No RM baru dan ejaan nama berbeda, format tanggal lahir campur (termasuk sebagian format bulan/hari), kode jenis kelamin dan nama penjamin tidak seragam, pasien BPJS tanpa nomor kartu, format No HP tidak seragam.
 - **Kunjungan:** nama pasien diketik ulang dengan ejaan, huruf besar, atau spasi berbeda, No RM kosong, nama poli tidak seragam, format tanggal campur, baris tersimpan dua kali, dan kunjungan yang memakai No RM pasien ganda.
 
-Jumlah persis tiap masalah ada di `kunci_masalah.json`. File itu sebaiknya baru dibuka setelah data quality report minggu 3-4 selesai, untuk mengecek apakah semua masalah berhasil ditemukan.
+Jumlah persis tiap masalah ada di `kunci_masalah.json`. File itu dipakai untuk mengecek hasil skrip [`02_profil_kualitas_data.py`](../scripts/02_profil_kualitas_data.py).
 
 Ada juga pasien berbeda yang kebetulan bernama sama (40 pasien). Ini disengaja, karena pasien ganda tidak boleh digabung hanya berdasarkan kemiripan nama.
 

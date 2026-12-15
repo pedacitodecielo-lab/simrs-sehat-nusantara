@@ -29,7 +29,7 @@ A 12-week simulated SIMRS (hospital information system) rollout for a fictional 
 
 | Minggu | Fase | Status |
 |---|---|---|
-| 1-2 | Instalasi Khanza dan data sintetis | Hasil lengkap, menunggu review mentor |
+| 1-2 | Instalasi Khanza dan data sintetis | Selesai |
 | 3-4 | Inventaris data dan peta tabel | Berjalan |
 | 5-6 | Data dictionary dan mapping FHIR | Belum |
 | 7-8 | Master data dan migrasi | Belum |

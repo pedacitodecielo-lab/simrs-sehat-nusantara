@@ -112,4 +112,4 @@ erDiagram
 
 ## Contoh mencari data
 
-Pertanyaan "apa diagnosis pasien kunjungan kemarin" dijawab dari `reg_periksa` (kunjungan), `diagnosa_pasien` (kode), dan `penyakit` (nama). Query lengkapnya ada di [`sql/02_diagnosis_kunjungan.sql`](../sql/02_diagnosis_kunjungan.sql).
+Diagnosis pasien pada satu tanggal diambil dari `reg_periksa` (kunjungan), `diagnosa_pasien` (kode), dan `penyakit` (nama). Query lengkapnya ada di [`sql/02_diagnosis_kunjungan.sql`](../sql/02_diagnosis_kunjungan.sql).
