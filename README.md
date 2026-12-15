@@ -30,7 +30,7 @@ A 12-week simulated SIMRS (hospital information system) rollout for a fictional 
 | Minggu | Fase | Status |
 |---|---|---|
 | 1-2 | Instalasi Khanza dan data sintetis | Hasil lengkap, menunggu review mentor |
-| 3-4 | Inventaris data dan peta tabel | Belum |
+| 3-4 | Inventaris data dan peta tabel | Berjalan |
 | 5-6 | Data dictionary dan mapping FHIR | Belum |
 | 7-8 | Master data dan migrasi | Belum |
 | 9-10 | Validasi data saat UAT | Belum |
@@ -41,6 +41,9 @@ A 12-week simulated SIMRS (hospital information system) rollout for a fictional 
 - [Panduan instalasi SIMRS Khanza](docs/panduan-instalasi.md)
 - [Data pasien sintetis (Synthea) dan dua file Excel "sistem lama"](docs/data-sintetis.md)
 - [Alur pasien uji dari pendaftaran sampai baris di database](docs/alur-pasien-uji.md)
+- [Laporan kualitas data sistem lama](docs/laporan-kualitas-data.md)
+- [Peta tabel inti Khanza dan ERD](docs/peta-tabel-khanza.md)
+- [Inventaris data](docs/inventaris-data.md) (draf)
 
 ## Tools
 
