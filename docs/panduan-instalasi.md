@@ -1,6 +1,6 @@
 # Panduan Instalasi SIMRS Khanza (Template 1)
 
-> **Simulated implementation / case study.** RS Sehat Nusantara adalah rumah sakit fiktif.
+> **Simulated implementation / case study.** RS Sehat Nusantara (rumah sakit fiktif).
 
 **Versi Khanza:** build Windows dari Google Drive resmi Khanza, `khanza.jar` per 13 Des 2026 (rilis GitHub terakhir V2026.04.01)
 **Sistem operasi:** Windows 11 Home, build 26300
