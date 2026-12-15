@@ -1,0 +1,21 @@
+# Kredensial: password database dan token API tidak boleh masuk repo
+.env
+*.env
+setting/database.xml
+
+# Data lengkap tetap lokal, hanya contoh kecil di data/sample/ yang di-commit
+data/*
+!data/sample/
+*.sql.gz
+*dump*.sql
+
+# Python
+__pycache__/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# File sementara Office dan Windows
+~$*
+*.tmp
+Thumbs.db
