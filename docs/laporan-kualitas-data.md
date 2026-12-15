@@ -90,18 +90,3 @@ Ada 48 baris (1,1%) yang persis sama dengan baris lain. File ini tidak mencatat 
 | 4 | NIK kosong | 72 | NIK dipakai untuk mencocokkan pasien di SATUSEHAT |
 | 5 | Nama poli dan penjamin tidak baku | 648 dan 588 | Laporan per poli dan per penjamin terpecah |
 | 6 | Baris kunjungan dobel | 48 | Jumlah kunjungan bisa kelebihan hitung |
-
-## Pertanyaan untuk RS
-
-1. Kenapa pasien bisa didaftarkan ulang? Apakah petugas mencari dulu sebelum membuat No RM baru?
-2. Siapa yang berwenang memutuskan dua No RM digabung, dan No RM mana yang dipakai?
-3. Apakah pasien memang bisa datang dua kali ke poli yang sama dalam satu hari?
-4. Apakah ada berkas kertas untuk memastikan 25 tanggal lahir yang ambigu?
-
-## Ketepatan pemeriksaan
-
-Karena masalahnya sengaja dibuat, hasilnya bisa dicocokkan dengan `kunci_masalah.json`. Aturan pencocokan menemukan 35 dari 35 pasangan pasien ganda tanpa salah tunjuk, dan menemukan semua 8 tanggal bulan/hari. Untuk baris dobel, 36 memang disisipkan dan 12 sisanya sudah ada sejak data Synthea, sehingga terbukti tidak semua baris kembar adalah kesalahan.
-
-Di rumah sakit sungguhan tidak ada kunci seperti ini, jadi hasil pencocokan harus diperiksa manusia.
-
-Ulangi dengan `python scripts/02_profil_kualitas_data.py --cek`.
