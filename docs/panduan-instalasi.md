@@ -5,7 +5,7 @@
 **Versi Khanza:** build Windows dari Google Drive resmi Khanza, `khanza.jar` per 13 Des 2026 (rilis GitHub terakhir V2026.04.01)
 **Sistem operasi:** Windows 11 Home, build 26300
 **Tanggal:** 14-15 Des 2026
-**Status:** draf, langkah 9-12 belum dijalankan
+**Status:** draf, langkah 9 dan 12 belum dijalankan, login di langkah 11 belum dicoba
 
 ## Ringkasan
 
@@ -17,15 +17,15 @@ SIMRS Khanza butuh tiga komponen, yaitu database MariaDB/MySQL (lewat XAMPP), Ja
 |---|---|---|---|---|
 | 1 | Buka repo resmi `github.com/mas-elkhanza/SIMRS-Khanza` dan baca `README.TXT` | Dapat tautan Google Drive resmi untuk build siap pakai | Repo GitHub hanya berisi kode sumber (proyek NetBeans), tidak ada `khanza.jar` yang bisa langsung dijalankan | Pakai build siap pakai dari Google Drive resmi (tautannya ada di `README.TXT`), bukan repo GitHub |
 | 2 | Di Google Drive buka folder `Sofware SIMRSKhanza` > `KhanzaHMSWindows`, klik **Download semua** | Satu file zip masuk ke folder Downloads (sekitar 890 MB) | Proses "Membuat 1 file zip" sekitar 35 menit dan terlihat seperti macet | Tunggu sampai selesai, jangan klik ulang. Zip baru turun setelah proses di Google Drive selesai |
-| 3 | Ekstrak zip ke folder kerja, misalnya `Documents\Project\SIMRS-Khanza-Windows` | Folder `KhanzaHMSWindows` berisi 22.437 file (1,46 GB), antara lain `khanza.jar`, `sik.sql`, folder `lib` (369 file), installer JDK 25 dan XAMPP 8.2.12 | Tidak ada | Cek zip utuh sebelum ekstrak (tidak ada file korup) |
+| 3 | Ekstrak zip ke folder kerja proyek, misalnya `Documents\Project\SIMRS\khanza-aplikasi` | Folder aplikasi berisi 22.437 file (1,46 GB), antara lain `khanza.jar`, `sik.sql`, folder `lib` (369 file), installer JDK 25 dan XAMPP 8.2.12 | Tidak ada | Cek zip utuh sebelum ekstrak (tidak ada file korup) |
 | 4 | Jalankan `xampp-windows-x64-8.2.12-0-VS16-installer.exe`. Pilih komponen Apache, MySQL, PHP, phpMyAdmin | XAMPP terpasang di `C:\xampp` | Peringatan: "Because an activated User Account Control (UAC) on your system some functions of XAMPP are possibly restricted" | Klik OK. Pasang di `C:\xampp`, bukan `C:\Program Files`. UAC tidak perlu dimatikan |
 | 5 | Buka XAMPP Control Panel, klik **Start** di baris MySQL. Cek dengan `C:\xampp\mysql\bin\mysql.exe -u root -e "SELECT VERSION();"` | Muncul `10.4.32-MariaDB` | Tidak ada | |
 | 6 | Buat database kosong: `C:\xampp\mysql\bin\mysql.exe -u root -e "CREATE DATABASE sik"` | Database `sik` muncul di `SHOW DATABASES` | `sik.sql` tidak berisi perintah `CREATE DATABASE`, jadi impor langsung akan gagal kalau database belum dibuat | Buat database `sik` dulu. Pakai nama `sik` karena itu nama bawaan yang dipakai aplikasi |
 | 7 | Impor database bawaan dari Command Prompt atau Git Bash: `mysql -u root --default-character-set=utf8mb4 sik < sik.sql` | Selesai sekitar 23 detik tanpa error, 1.229 tabel (sekitar 85 MB) | PowerShell tidak mendukung operator `<` untuk mengalirkan file | Jalankan dari Command Prompt atau Git Bash, atau impor lewat phpMyAdmin (`http://localhost/phpmyadmin`) |
 | 8 | Salin folder `webapps` dari `KhanzaHMSWindows` ke `C:\xampp\htdocs\` | `C:\xampp\htdocs\webapps` berisi 3.031 file | Tidak ada | |
 | 9 | Di XAMPP Control Panel klik **Start** di baris Apache | `http://localhost/webapps/` bisa dibuka | *(belum dijalankan)* | |
-| 10 | Instal Java (`jdk-25_windows-x64_bin.exe`), buka PowerShell baru, jalankan `java -version` | Muncul versi Java 25 | *(belum dijalankan)* | |
-| 11 | Klik dua kali `Aplikasi.bat` (isinya `java -jar -Xss2m -Xms32m -Xmx1024m khanza.jar`), login dengan akun admin bawaan Khanza | Halaman login lalu menu utama Khanza tampil | *(belum dijalankan)* | Kalau gagal terhubung ke database, lihat catatan `database.xml` di bawah |
+| 10 | Instal Java lewat PowerShell: `winget install --id Oracle.JDK.25 -e` (atau jalankan `jdk-25_windows-x64_bin.exe`), buka PowerShell baru, jalankan `java -version` | Muncul `java version "25.0.5.1"` | Tidak ada | PowerShell yang sudah terbuka sebelum instalasi belum mengenali `java`, jadi buka jendela baru |
+| 11 | Klik dua kali `Aplikasi.bat` (isi aslinya `java -jar -Xss2m -Xms32m -Xmx1024m khanza.jar`), login dengan akun admin bawaan Khanza | Jendela "SIM RS SIMRS Khanza" tampil, lalu menu utama setelah login | Jendela langsung tertutup sendiri. Kalau dijalankan dari Command Prompt, log menampilkan "Koneksi Berhasil" lalu `Graphics Device initialization failed for : d3d, sw` dan `no suitable pipeline found`. Penyebabnya, JavaFX 25 mencari `prism_d3d.dll` dan `prism_sw.dll` di folder `bin\`, sedangkan paket Khanza menaruhnya di `lib\` | Ubah `Aplikasi.bat` menjadi dua baris: `cd /d "%~dp0"` lalu `java -Djava.library.path=lib -jar -Xss2m -Xms32m -Xmx1024m khanza.jar`. File `.bat` lain (antrean, anjungan, dan lainnya) kemungkinan perlu perubahan yang sama |
 | 12 | Instal DBeaver Community, buat koneksi MariaDB ke `localhost:3306`, database `sik` | Tabel Khanza terlihat di DBeaver | *(belum dijalankan)* | |
 
 ## Pengecekan setelah impor

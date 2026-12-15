@@ -6,6 +6,7 @@ setting/database.xml
 # Data lengkap tetap lokal, hanya contoh kecil di data/sample/ yang di-commit
 data/*
 !data/sample/
+!data/legacy/
 *.sql.gz
 *dump*.sql
 
