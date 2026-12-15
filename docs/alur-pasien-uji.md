@@ -26,7 +26,7 @@ flowchart TD
     I --> J
     J --> K{Nilai sama dengan<br/>layar Khanza?}
     K -- Ya --> L([Alur terbukti])
-    K -- Tidak --> M[Catat di RAID log,<br/>telusuri lagi]
+    K -- Tidak --> M[Telusuri lagi]
     M --> J
 
     C -.-> T1[(pasien)]

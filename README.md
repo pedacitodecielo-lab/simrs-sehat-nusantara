@@ -41,7 +41,6 @@ A 12-week simulated SIMRS (hospital information system) rollout for a fictional 
 - [Panduan instalasi SIMRS Khanza](docs/panduan-instalasi.md)
 - [Data pasien sintetis (Synthea) dan dua file Excel "sistem lama"](docs/data-sintetis.md)
 - [Alur pasien uji dari pendaftaran sampai baris di database](docs/alur-pasien-uji.md)
-- [RAID log](docs/raid-log.md)
 
 ## Tools
 
