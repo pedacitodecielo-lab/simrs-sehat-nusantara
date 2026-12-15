@@ -8,58 +8,9 @@ Database `sik` berisi 1.229 tabel. Alur rawat jalan di proyek ini memakai sekita
 
 `reg_periksa` adalah pusatnya. Satu baris mewakili satu kunjungan, dan hampir semua tabel lain terhubung lewat `no_rawat`.
 
-```mermaid
-erDiagram
-    penjab ||--o{ pasien : menjamin
-    pasien ||--o{ reg_periksa : berkunjung
-    poliklinik ||--o{ reg_periksa : melayani
-    spesialis ||--o{ dokter : keahlian
-    dokter ||--o{ reg_periksa : memeriksa
-    penjab ||--o{ reg_periksa : membayar
-    reg_periksa ||--o{ diagnosa_pasien : punya
-    penyakit ||--o{ diagnosa_pasien : kode
-    reg_periksa ||--o{ rawat_jl_dr : tindakan
-    jns_perawatan ||--o{ rawat_jl_dr : tarif
-    reg_periksa ||--o{ resep_obat : resep
-    resep_obat ||--o{ resep_dokter : rincian
-    databarang ||--o{ resep_dokter : obat
-    reg_periksa ||--o{ billing : tagihan
-    reg_periksa ||--o| nota_jalan : nota
-    reg_periksa ||--o{ detail_nota_jalan : dibayar
-    reg_periksa ||--o| piutang_pasien : piutang
+![ERD tabel inti Khanza](img/10-erd-khanza.png)
 
-    pasien {
-        varchar no_rkm_medis PK
-        varchar nm_pasien
-        varchar no_ktp
-        date tgl_lahir
-        char kd_pj FK
-    }
-    reg_periksa {
-        varchar no_rawat PK
-        date tgl_registrasi
-        varchar no_rkm_medis FK
-        char kd_poli FK
-        varchar kd_dokter FK
-        char kd_pj FK
-        enum status_bayar
-    }
-    diagnosa_pasien {
-        varchar no_rawat PK
-        varchar kd_penyakit PK
-        enum status PK
-        tinyint prioritas
-    }
-    resep_obat {
-        varchar no_resep PK
-        varchar no_rawat FK
-    }
-    piutang_pasien {
-        varchar no_rawat PK
-        double sisapiutang
-        enum status
-    }
-```
+Dibuat di draw.io, file yang bisa diedit ada di [`erd-khanza.drawio`](erd-khanza.drawio). Kolom yang ditampilkan hanya yang dipakai di proyek ini. Tiga relasi tidak digambar supaya mudah dibaca, yaitu `rawat_jl_dr` ke `dokter`, `resep_obat` ke `dokter`, dan `piutang_pasien` ke `pasien`.
 
 ## Daftar tabel
 

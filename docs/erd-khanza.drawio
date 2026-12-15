@@ -1,0 +1,340 @@
+<mxfile host="app.diagrams.net">
+ <diagram id="erd" name="ERD Khanza">
+  <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+   <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="judul" value="&lt;b&gt;Relasi tabel inti SIMRS Khanza, alur rawat jalan&lt;/b&gt;" style="text;html=1;align=left;fontSize=20;" vertex="1" parent="1">
+     <mxGeometry x="80" y="15" width="700" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="pasien" value="pasien" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontColor=#000000;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="80" y="70" width="230" height="194" as="geometry"/>
+    </mxCell>
+    <mxCell id="pasien.no_rkm_medis" value="no_rkm_medis  (PK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="pasien">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="pasien.nm_pasien" value="nm_pasien" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="pasien">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="pasien.no_ktp" value="no_ktp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="pasien">
+     <mxGeometry y="86" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="pasien.tgl_lahir" value="tgl_lahir" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="pasien">
+     <mxGeometry y="113" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="pasien.jk" value="jk" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="pasien">
+     <mxGeometry y="140" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="pasien.kd_pj" value="kd_pj  (FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="pasien">
+     <mxGeometry y="167" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="poliklinik" value="poliklinik" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontColor=#000000;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="80" y="320" width="230" height="86" as="geometry"/>
+    </mxCell>
+    <mxCell id="poliklinik.kd_poli" value="kd_poli  (PK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="poliklinik">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="poliklinik.nm_poli" value="nm_poli" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="poliklinik">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="dokter" value="dokter" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontColor=#000000;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="80" y="460" width="230" height="86" as="geometry"/>
+    </mxCell>
+    <mxCell id="dokter.kd_dokter" value="kd_dokter  (PK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="dokter">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="dokter.nm_dokter" value="nm_dokter" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="dokter">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="penjab" value="penjab" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontColor=#000000;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="80" y="600" width="230" height="86" as="geometry"/>
+    </mxCell>
+    <mxCell id="penjab.kd_pj" value="kd_pj  (PK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="penjab">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="penjab.png_jawab" value="png_jawab" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="penjab">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="reg_periksa" value="reg_periksa" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#0A7443;strokeColor=#0A7443;fontColor=#FFFFFF;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="440" y="290" width="230" height="221" as="geometry"/>
+    </mxCell>
+    <mxCell id="reg_periksa.no_rawat" value="no_rawat  (PK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="reg_periksa">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="reg_periksa.tgl_registrasi" value="tgl_registrasi" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="reg_periksa">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="reg_periksa.no_rkm_medis" value="no_rkm_medis  (FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="reg_periksa">
+     <mxGeometry y="86" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="reg_periksa.kd_poli" value="kd_poli  (FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="reg_periksa">
+     <mxGeometry y="113" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="reg_periksa.kd_dokter" value="kd_dokter  (FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="reg_periksa">
+     <mxGeometry y="140" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="reg_periksa.kd_pj" value="kd_pj  (FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="reg_periksa">
+     <mxGeometry y="167" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="reg_periksa.status_bayar" value="status_bayar" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="reg_periksa">
+     <mxGeometry y="194" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="diagnosa_pasien" value="diagnosa_pasien" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#DFF0E6;strokeColor=#5B9E7B;fontColor=#000000;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="800" y="70" width="230" height="140" as="geometry"/>
+    </mxCell>
+    <mxCell id="diagnosa_pasien.no_rawat" value="no_rawat  (PK, FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="diagnosa_pasien">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="diagnosa_pasien.kd_penyakit" value="kd_penyakit  (PK, FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="diagnosa_pasien">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="diagnosa_pasien.status" value="status  (PK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="diagnosa_pasien">
+     <mxGeometry y="86" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="diagnosa_pasien.prioritas" value="prioritas" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="diagnosa_pasien">
+     <mxGeometry y="113" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="rawat_jl_dr" value="rawat_jl_dr" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#DFF0E6;strokeColor=#5B9E7B;fontColor=#000000;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="800" y="240" width="230" height="113" as="geometry"/>
+    </mxCell>
+    <mxCell id="rawat_jl_dr.no_rawat" value="no_rawat  (PK, FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="rawat_jl_dr">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="rawat_jl_dr.kd_jenis_prw" value="kd_jenis_prw  (PK, FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="rawat_jl_dr">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="rawat_jl_dr.biaya_rawat" value="biaya_rawat" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="rawat_jl_dr">
+     <mxGeometry y="86" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="resep_obat" value="resep_obat" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#DFF0E6;strokeColor=#5B9E7B;fontColor=#000000;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="800" y="385" width="230" height="113" as="geometry"/>
+    </mxCell>
+    <mxCell id="resep_obat.no_rawat" value="no_rawat  (FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="resep_obat">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="resep_obat.no_resep" value="no_resep  (PK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="resep_obat">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="resep_obat.tgl_peresepan" value="tgl_peresepan" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="resep_obat">
+     <mxGeometry y="86" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="billing" value="billing" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#DFF0E6;strokeColor=#5B9E7B;fontColor=#000000;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="800" y="530" width="230" height="113" as="geometry"/>
+    </mxCell>
+    <mxCell id="billing.no_rawat" value="no_rawat  (FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="billing">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="billing.nm_perawatan" value="nm_perawatan" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="billing">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="billing.totalbiaya" value="totalbiaya" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="billing">
+     <mxGeometry y="86" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="detail_nota_jalan" value="detail_nota_jalan" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#DFF0E6;strokeColor=#5B9E7B;fontColor=#000000;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="800" y="675" width="230" height="113" as="geometry"/>
+    </mxCell>
+    <mxCell id="detail_nota_jalan.no_rawat" value="no_rawat  (PK, FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="detail_nota_jalan">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="detail_nota_jalan.nama_bayar" value="nama_bayar  (PK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="detail_nota_jalan">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="detail_nota_jalan.besar_bayar" value="besar_bayar" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="detail_nota_jalan">
+     <mxGeometry y="86" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="piutang_pasien" value="piutang_pasien" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#DFF0E6;strokeColor=#5B9E7B;fontColor=#000000;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="800" y="820" width="230" height="113" as="geometry"/>
+    </mxCell>
+    <mxCell id="piutang_pasien.no_rawat" value="no_rawat  (PK, FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="piutang_pasien">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="piutang_pasien.sisapiutang" value="sisapiutang" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="piutang_pasien">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="piutang_pasien.status" value="status" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="piutang_pasien">
+     <mxGeometry y="86" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="penyakit" value="penyakit" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontColor=#000000;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="1140" y="97" width="230" height="86" as="geometry"/>
+    </mxCell>
+    <mxCell id="penyakit.kd_penyakit" value="kd_penyakit  (PK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="penyakit">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="penyakit.nm_penyakit" value="nm_penyakit" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="penyakit">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="jns_perawatan" value="jns_perawatan" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontColor=#000000;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="1140" y="267" width="230" height="86" as="geometry"/>
+    </mxCell>
+    <mxCell id="jns_perawatan.kd_jenis_prw" value="kd_jenis_prw  (PK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="jns_perawatan">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="jns_perawatan.nm_perawatan" value="nm_perawatan" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="jns_perawatan">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="resep_dokter" value="resep_dokter" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#DFF0E6;strokeColor=#5B9E7B;fontColor=#000000;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="1140" y="412" width="230" height="113" as="geometry"/>
+    </mxCell>
+    <mxCell id="resep_dokter.no_resep" value="no_resep  (FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="resep_dokter">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="resep_dokter.kode_brng" value="kode_brng  (FK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="resep_dokter">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="resep_dokter.jml" value="jml" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="resep_dokter">
+     <mxGeometry y="86" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="databarang" value="databarang" style="swimlane;fontStyle=1;align=center;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontColor=#000000;fontSize=14;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+     <mxGeometry x="1460" y="439" width="230" height="86" as="geometry"/>
+    </mxCell>
+    <mxCell id="databarang.kode_brng" value="kode_brng  (PK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=1;" vertex="1" parent="databarang">
+     <mxGeometry y="32" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="databarang.nama_brng" value="nama_brng" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;overflow=hidden;portConstraint=eastwest;rotatable=0;fontSize=13;fontStyle=0;" vertex="1" parent="databarang">
+     <mxGeometry y="59" width="230" height="27" as="geometry"/>
+    </mxCell>
+    <mxCell id="r.pasien.reg_periksa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;strokeColor=#444444;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="pasien.no_rkm_medis" target="reg_periksa.no_rkm_medis">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="400" y="115.5"/>
+       <mxPoint x="400" y="389.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="r.poliklinik.reg_periksa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;strokeColor=#444444;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="poliklinik.kd_poli" target="reg_periksa.kd_poli">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="385" y="365.5"/>
+       <mxPoint x="385" y="416.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="r.dokter.reg_periksa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;strokeColor=#444444;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="dokter.kd_dokter" target="reg_periksa.kd_dokter">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="370" y="505.5"/>
+       <mxPoint x="370" y="443.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="r.penjab.reg_periksa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;strokeColor=#444444;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="penjab.kd_pj" target="reg_periksa.kd_pj">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="400" y="645.5"/>
+       <mxPoint x="400" y="470.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="r.penjab.pasien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;strokeColor=#444444;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="penjab.kd_pj" target="pasien.kd_pj">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="45" y="645.5"/>
+       <mxPoint x="45" y="250.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="r.reg_periksa.diagnosa_pasien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;strokeColor=#444444;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="reg_periksa.no_rawat" target="diagnosa_pasien.no_rawat">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="735" y="335.5"/>
+       <mxPoint x="735" y="115.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="r.reg_periksa.rawat_jl_dr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;strokeColor=#444444;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="reg_periksa.no_rawat" target="rawat_jl_dr.no_rawat">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="735" y="335.5"/>
+       <mxPoint x="735" y="285.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="r.reg_periksa.resep_obat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;strokeColor=#444444;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="reg_periksa.no_rawat" target="resep_obat.no_rawat">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="735" y="335.5"/>
+       <mxPoint x="735" y="430.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="r.reg_periksa.billing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;strokeColor=#444444;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="reg_periksa.no_rawat" target="billing.no_rawat">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="735" y="335.5"/>
+       <mxPoint x="735" y="575.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="r.reg_periksa.detail_nota_jalan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;strokeColor=#444444;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="reg_periksa.no_rawat" target="detail_nota_jalan.no_rawat">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="735" y="335.5"/>
+       <mxPoint x="735" y="720.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="r.reg_periksa.piutang_pasien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToOne;startSize=9;endSize=9;strokeColor=#444444;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="reg_periksa.no_rawat" target="piutang_pasien.no_rawat">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="735" y="335.5"/>
+       <mxPoint x="735" y="865.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="r.penyakit.diagnosa_pasien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;strokeColor=#444444;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="penyakit.kd_penyakit" target="diagnosa_pasien.kd_penyakit">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="1085" y="142.5"/>
+       <mxPoint x="1085" y="142.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="r.jns_perawatan.rawat_jl_dr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;strokeColor=#444444;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="jns_perawatan.kd_jenis_prw" target="rawat_jl_dr.kd_jenis_prw">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="1085" y="312.5"/>
+       <mxPoint x="1085" y="312.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="r.resep_obat.resep_dokter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;strokeColor=#444444;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="resep_obat.no_resep" target="resep_dokter.no_resep">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="1085" y="457.5"/>
+       <mxPoint x="1085" y="457.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="r.databarang.resep_dokter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;strokeColor=#444444;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="databarang.kode_brng" target="resep_dokter.kode_brng">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="1415" y="484.5"/>
+       <mxPoint x="1415" y="484.5"/>
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="k0" value="" style="rounded=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+     <mxGeometry x="80" y="780" width="26" height="18" as="geometry"/>
+    </mxCell>
+    <mxCell id="kt0" value="Data induk" style="text;align=left;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+     <mxGeometry x="116" y="776" width="220" height="26" as="geometry"/>
+    </mxCell>
+    <mxCell id="k1" value="" style="rounded=0;fillColor=#0A7443;strokeColor=#0A7443;" vertex="1" parent="1">
+     <mxGeometry x="80" y="810" width="26" height="18" as="geometry"/>
+    </mxCell>
+    <mxCell id="kt1" value="Kunjungan pasien" style="text;align=left;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+     <mxGeometry x="116" y="806" width="220" height="26" as="geometry"/>
+    </mxCell>
+    <mxCell id="k2" value="" style="rounded=0;fillColor=#DFF0E6;strokeColor=#5B9E7B;" vertex="1" parent="1">
+     <mxGeometry x="80" y="840" width="26" height="18" as="geometry"/>
+    </mxCell>
+    <mxCell id="kt2" value="Layanan dan pembayaran" style="text;align=left;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+     <mxGeometry x="116" y="836" width="220" height="26" as="geometry"/>
+    </mxCell>
+    <mxCell id="cat" value="PK = kunci utama, FK = penghubung ke tabel lain.&lt;br&gt;Simulated implementation / case study." style="text;html=1;align=left;verticalAlign=top;fontSize=13;" vertex="1" parent="1">
+     <mxGeometry x="80" y="872" width="420" height="44" as="geometry"/>
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+</mxfile>
