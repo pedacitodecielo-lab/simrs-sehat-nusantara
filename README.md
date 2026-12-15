@@ -43,7 +43,6 @@ A 12-week simulated SIMRS (hospital information system) rollout for a fictional 
 - [Alur pasien uji dari pendaftaran sampai baris di database](docs/alur-pasien-uji.md)
 - [Laporan kualitas data sistem lama](docs/laporan-kualitas-data.md)
 - [Peta tabel inti Khanza dan ERD](docs/peta-tabel-khanza.md)
-- [Inventaris data](docs/inventaris-data.md) (draf)
 
 ## Tools
 
