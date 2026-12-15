@@ -44,4 +44,4 @@ A 12-week simulated SIMRS (hospital information system) rollout for a fictional 
 
 ## Tools
 
-SIMRS Khanza, MariaDB (XAMPP), DBeaver, Python (pandas), Synthea, HAPI FHIR public test server, Metabase, Google Sheets.
+SIMRS Khanza, MariaDB (XAMPP), DBeaver, Python (pandas), Synthea, Google Sheets.
