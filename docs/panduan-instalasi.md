@@ -5,7 +5,7 @@
 **Versi Khanza:** build Windows dari Google Drive resmi Khanza, `khanza.jar` per 13 Des 2026 (rilis GitHub terakhir V2026.04.01)
 **Sistem operasi:** Windows 11 Home, build 26300
 **Tanggal:** 14-15 Des 2026
-**Status:** draf, langkah 9 dan 12 belum dijalankan, login di langkah 11 belum dicoba
+**Status:** draf, semua langkah sudah dijalankan
 
 ## Ringkasan
 
@@ -23,10 +23,22 @@ SIMRS Khanza butuh tiga komponen, yaitu database MariaDB/MySQL (lewat XAMPP), Ja
 | 6 | Buat database kosong: `C:\xampp\mysql\bin\mysql.exe -u root -e "CREATE DATABASE sik"` | Database `sik` muncul di `SHOW DATABASES` | `sik.sql` tidak berisi perintah `CREATE DATABASE`, jadi impor langsung akan gagal kalau database belum dibuat | Buat database `sik` dulu. Pakai nama `sik` karena itu nama bawaan yang dipakai aplikasi |
 | 7 | Impor database bawaan dari Command Prompt atau Git Bash: `mysql -u root --default-character-set=utf8mb4 sik < sik.sql` | Selesai sekitar 23 detik tanpa error, 1.229 tabel (sekitar 85 MB) | PowerShell tidak mendukung operator `<` untuk mengalirkan file | Jalankan dari Command Prompt atau Git Bash, atau impor lewat phpMyAdmin (`http://localhost/phpmyadmin`) |
 | 8 | Salin folder `webapps` dari `KhanzaHMSWindows` ke `C:\xampp\htdocs\` | `C:\xampp\htdocs\webapps` berisi 3.031 file | Tidak ada | |
-| 9 | Di XAMPP Control Panel klik **Start** di baris Apache | `http://localhost/webapps/` bisa dibuka | *(belum dijalankan)* | |
+| 9 | Di XAMPP Control Panel klik **Start** di baris Apache | `http://localhost/webapps/` bisa dibuka | Nota dan kwitansi Khanza gagal menampilkan QR code: `Call to undefined function ImageCreate()` di `phpqrcode\qrimage.php`. Penyebabnya, ekstensi GD di PHP belum aktif | Di `C:\xampp\php\php.ini`, ubah `;extension=gd` menjadi `extension=gd`, lalu Stop dan Start Apache |
 | 10 | Instal Java lewat PowerShell: `winget install --id Oracle.JDK.25 -e` (atau jalankan `jdk-25_windows-x64_bin.exe`), buka PowerShell baru, jalankan `java -version` | Muncul `java version "25.0.5.1"` | Tidak ada | PowerShell yang sudah terbuka sebelum instalasi belum mengenali `java`, jadi buka jendela baru |
 | 11 | Klik dua kali `Aplikasi.bat` (isi aslinya `java -jar -Xss2m -Xms32m -Xmx1024m khanza.jar`), login dengan akun admin bawaan Khanza | Jendela "SIM RS SIMRS Khanza" tampil, lalu menu utama setelah login | Jendela langsung tertutup sendiri. Kalau dijalankan dari Command Prompt, log menampilkan "Koneksi Berhasil" lalu `Graphics Device initialization failed for : d3d, sw` dan `no suitable pipeline found`. Penyebabnya, JavaFX 25 mencari `prism_d3d.dll` dan `prism_sw.dll` di folder `bin\`, sedangkan paket Khanza menaruhnya di `lib\` | Ubah `Aplikasi.bat` menjadi dua baris: `cd /d "%~dp0"` lalu `java -Djava.library.path=lib -jar -Xss2m -Xms32m -Xmx1024m khanza.jar`. File `.bat` lain (antrean, anjungan, dan lainnya) kemungkinan perlu perubahan yang sama |
-| 12 | Instal DBeaver Community, buat koneksi MariaDB ke `localhost:3306`, database `sik` | Tabel Khanza terlihat di DBeaver | *(belum dijalankan)* | |
+| 12 | Instal DBeaver Community (`winget install --id DBeaver.DBeaver.Community -e`). Buat koneksi baru jenis **MariaDB** ke `localhost:3306`, database `sik`, user bawaan XAMPP. Klik **Test Connection**, unduh driver saat ditawarkan, lalu **Finish** | Database `sik` tampil di Database Navigator, dan `SELECT COUNT(*) FROM pasien;` berhasil dijalankan | Pasien yang baru didaftarkan di Khanza tidak terlihat di tab Data maupun di query "urutkan No RM terbesar" | Tekan **F5** untuk refresh tab Data. Cari pasien dengan nama (`WHERE nm_pasien LIKE '%nama%'`), bukan dengan urutan No RM, karena data contoh Khanza memakai No RM besar seperti `112384` sedangkan pasien baru mendapat No RM kecil |
+
+## Hasil
+
+Halaman login:
+
+![Halaman login SIMRS Khanza](img/00-login.png)
+
+Menu utama setelah login sebagai admin:
+
+![Menu utama SIMRS Khanza](img/00-menu-utama.png)
+
+Alur pendaftaran sampai billing sudah dicoba dengan pasien uji, lihat [alur pasien uji](alur-pasien-uji.md).
 
 ## Pengecekan setelah impor
 

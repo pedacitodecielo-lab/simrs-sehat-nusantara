@@ -22,13 +22,14 @@ A 12-week simulated SIMRS (hospital information system) rollout for a fictional 
 | `docs/` | Dokumen kerja, misalnya panduan instalasi, data dictionary, mapping FHIR, laporan |
 | `sql/` | Query SQL (validasi, KPI, laporan RL) |
 | `scripts/` | Skrip Python (data sintetis, cleansing, migrasi, FHIR) |
+| `data/legacy/` | Dua file Excel "sistem lama" buatan, dengan masalah data yang disengaja |
 | `data/sample/` | Contoh kecil data sintetis. Data lengkap tidak di-commit |
 
 ## Status
 
 | Minggu | Fase | Status |
 |---|---|---|
-| 1-2 | Instalasi Khanza dan data sintetis | Berjalan |
+| 1-2 | Instalasi Khanza dan data sintetis | Hasil lengkap, menunggu review mentor |
 | 3-4 | Inventaris data dan peta tabel | Belum |
 | 5-6 | Data dictionary dan mapping FHIR | Belum |
 | 7-8 | Master data dan migrasi | Belum |
@@ -38,7 +39,9 @@ A 12-week simulated SIMRS (hospital information system) rollout for a fictional 
 ## Dokumen
 
 - [Panduan instalasi SIMRS Khanza](docs/panduan-instalasi.md)
-- [Data pasien sintetis (Synthea)](docs/data-sintetis.md)
+- [Data pasien sintetis (Synthea) dan dua file Excel "sistem lama"](docs/data-sintetis.md)
+- [Alur pasien uji dari pendaftaran sampai baris di database](docs/alur-pasien-uji.md)
+- [RAID log](docs/raid-log.md)
 
 ## Tools
 

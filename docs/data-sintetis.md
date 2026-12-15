@@ -51,6 +51,14 @@ python scripts/01_buat_data_sistem_lama.py
 | `kunjungan_rawat_jalan_lama.xlsx` | Kunjungan rawat jalan 15 Des 2024 sampai 15 Des 2026, 4.261 baris |
 | `kunci_masalah.json` | Jumlah setiap masalah yang disisipkan, daftar pasien ganda, dan pemetaan ID Synthea ke No RM |
 
+Cuplikan `register_pasien_lama.xlsx`. NIK kosong, format tanggal lahir, kode jenis kelamin, format No HP, dan nama penjamin terlihat tidak seragam:
+
+![Cuplikan register pasien lama](img/08-excel-register.png)
+
+Cuplikan `kunjungan_rawat_jalan_lama.xlsx`. Format tanggal, ejaan nama, dan nama poli terlihat tidak seragam:
+
+![Cuplikan kunjungan rawat jalan lama](img/09-excel-kunjungan.png)
+
 Penyesuaian ke konteks Indonesia:
 - Nama Indonesia acak sesuai jenis kelamin, menggantikan nama gaya AS dari Synthea.
 - NIK 16 digit dengan kode wilayah Kota Bogor dan tanggal lahir (perempuan ditambah 40 pada tanggal), alamat fiktif di Kota Bogor.
