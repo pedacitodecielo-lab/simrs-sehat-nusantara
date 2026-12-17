@@ -20,7 +20,7 @@ flowchart TD
     D --> E[Dokter memeriksa,<br/>input tindakan]
     E --> F[Billing]
     F --> G{Penjamin?}
-    G -- Umum --> H[Dibayar tunai]
+    G -- Umum --> H[Terima pembayaran<br/>tunai, transfer, QRIS]
     G -- BPJS --> I[Dicatat sebagai piutang]
     H --> J[Cari barisnya di DBeaver]
     I --> J

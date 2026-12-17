@@ -1,0 +1,75 @@
+{
+  "resourceType": "Observation",
+  "id": "1b334af9-ef1b-530a-b39c-c884ca08501c",
+  "meta": {
+    "tag": [
+      {
+        "system": "https://sehat-nusantara.example/tag",
+        "code": "simulated-synthetic"
+      }
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "vital-signs"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "85354-9",
+        "display": "Blood pressure panel with all children optional"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/8b1a8a8e-ec71-5b22-950c-8d0fa87eb2b6"
+  },
+  "encounter": {
+    "reference": "Encounter/3ca7d674-9b60-5643-bb35-3f254d55b25c"
+  },
+  "effectiveDateTime": "2026-12-15T10:30:00+07:00",
+  "component": [
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "8480-6",
+            "display": "Systolic blood pressure"
+          }
+        ]
+      },
+      "valueQuantity": {
+        "value": 130.0,
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+      }
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "8462-4",
+            "display": "Diastolic blood pressure"
+          }
+        ]
+      },
+      "valueQuantity": {
+        "value": 85.0,
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+      }
+    }
+  ]
+}

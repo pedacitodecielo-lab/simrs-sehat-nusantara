@@ -1,0 +1,42 @@
+{
+  "resourceType": "Patient",
+  "id": "8b1a8a8e-ec71-5b22-950c-8d0fa87eb2b6",
+  "meta": {
+    "tag": [
+      {
+        "system": "https://sehat-nusantara.example/tag",
+        "code": "simulated-synthetic"
+      }
+    ]
+  },
+  "identifier": [
+    {
+      "system": "https://fhir.kemkes.go.id/id/nik",
+      "value": "3271990101900001"
+    },
+    {
+      "system": "https://sehat-nusantara.example/id/no-rkm-medis",
+      "value": "000066"
+    }
+  ],
+  "name": [
+    {
+      "use": "official",
+      "text": "PASIEN UJI SATU"
+    }
+  ],
+  "gender": "male",
+  "birthDate": "1990-01-01",
+  "address": [
+    {
+      "use": "home",
+      "text": "JL. CONTOH NO. 1 (DATA UJI)"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "080000000001"
+    }
+  ]
+}
