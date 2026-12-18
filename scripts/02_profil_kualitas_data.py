@@ -235,4 +235,7 @@ if "--cek" in sys.argv:
     temuan = {frozenset(p) for p in zip(G["No RM 1"], G["No RM 2"])}
     print(f"\n=== CEK KUNCI ===\nPasien ganda ditemukan {len(benar & temuan)} dari {len(benar)}, salah tunjuk {len(temuan - benar)}")
     assert temuan == benar
-    assert (bulan_hari | lewat_nik).sum() == kunci["register"]["tgl_lahir_format_bulan_hari"]
+    # Bulan/hari hanya terbukti kalau angka tengah > 12 atau ada NIK. Sisanya harus tetap tercatat ambigu.
+    terbukti, disisipkan = (bulan_hari | lewat_nik).sum(), kunci["register"]["tgl_lahir_format_bulan_hari"]
+    print(f"Format bulan/hari terbukti {terbukti} dari {disisipkan} yang disisipkan")
+    assert terbukti <= disisipkan and disisipkan - terbukti <= len(ambigu) - selesai.sum()

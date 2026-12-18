@@ -122,17 +122,23 @@ def pilih_poli(teks, umur):
 
 def main():
     terjemahan = pd.read_csv(Path(__file__).with_name("terjemahan_keterangan.csv")).set_index("inggris")["indonesia"]
+    semua_pasien = pd.read_csv(SRC / "patients.csv", usecols=["Id", "BIRTHDATE", "DEATHDATE", "GENDER"])
+    wafat = semua_pasien.set_index("Id")["DEATHDATE"].map(lambda t: pd.to_datetime(t).date() if isinstance(t, str) else None)
+
     kunj = pd.read_csv(SRC / "encounters.csv",
                        usecols=["START", "PATIENT", "ENCOUNTERCLASS", "DESCRIPTION", "REASONDESCRIPTION"])
-    kunj["tgl"] = pd.to_datetime(kunj["START"].str[:10]).dt.date
+    # START dari Synthea dalam UTC. RS ada di Bogor, jadi tanggal kunjungan dihitung dalam WIB.
+    kunj["tgl"] = pd.to_datetime(kunj["START"], utc=True).dt.tz_convert("Asia/Jakarta").dt.date
     kunj = kunj[kunj["ENCOUNTERCLASS"].isin(KELAS_RAJAL) & (kunj["tgl"] >= AWAL) & (kunj["tgl"] <= AKHIR)]
+    # Synthea mencatat penerbitan surat kematian sebagai kunjungan wellness. Itu bukan pasien berobat.
+    kunj = kunj[kunj["DESCRIPTION"] != "Death Certification"]
+    kunj = kunj[[w is None or t <= w for t, w in zip(kunj["tgl"], kunj["PATIENT"].map(wafat))]]
     kunj = kunj.sort_values(["tgl", "PATIENT"]).reset_index(drop=True)
     sumber = kunj["REASONDESCRIPTION"].fillna(kunj["DESCRIPTION"])
     belum = sorted(set(sumber) - set(terjemahan.index))
     assert not belum, f"Tambahkan terjemahan di terjemahan_keterangan.csv untuk: {belum}"
 
-    pasien = pd.read_csv(SRC / "patients.csv", usecols=["Id", "BIRTHDATE", "GENDER"])
-    pasien = pasien[pasien["Id"].isin(kunj["PATIENT"])].copy()
+    pasien = semua_pasien[semua_pasien["Id"].isin(kunj["PATIENT"])].copy()
     pasien["lahir"] = pd.to_datetime(pasien["BIRTHDATE"]).dt.date
     pasien["pertama"] = pasien["Id"].map(kunj.groupby("PATIENT")["tgl"].min())
     pasien = pasien.sort_values(["pertama", "Id"]).reset_index(drop=True)  # No RM urut waktu daftar
@@ -149,7 +155,7 @@ def main():
                     f"RW {rng.randint(1, 15):02d}, Kec. {KECAMATAN[kode]}, Kota Bogor"),
             hp=f"08{rng.choice(['12', '13', '21', '22', '52', '57', '77', '81', '95'])}{rng.randint(10**6, 10**8 - 1)}",
             no_bpjs=f"000{rng.randint(10**9, 10**10 - 1)}" if penjamin == "BPJS" else "",
-            tgl_daftar=p.pertama - timedelta(days=rng.randint(0, 1500)),
+            tgl_daftar=max(p.lahir, p.pertama - timedelta(days=rng.randint(0, 1500))),  # tidak sebelum lahir
         )
 
     # 2. Pasien ganda: didaftarkan ulang dengan No RM baru dan ejaan nama berbeda
@@ -209,7 +215,13 @@ def main():
         elif acak < 0.15:
             nama, kk["nama_beda_kapital_spasi"] = ketik_ulang(nama), kk["nama_beda_kapital_spasi"] + 1
         keterangan = v.REASONDESCRIPTION if isinstance(v.REASONDESCRIPTION, str) else v.DESCRIPTION
-        poli = pilih_poli(f"{v.DESCRIPTION} {keterangan}", (v.tgl - b["lahir"]).days // 365)
+        umur = (v.tgl - b["lahir"]).days // 365
+        poli = pilih_poli(f"{v.DESCRIPTION} {keterangan}", umur)
+        # Cek kewajaran sebelum data dirusak: kunjungan di antara lahir dan wafat, setelah tanggal daftar, poli sesuai pasien
+        assert b["lahir"] <= v.tgl and (wafat[v.PATIENT] is None or v.tgl <= wafat[v.PATIENT]), (v.PATIENT, v.tgl)
+        assert b["tgl_daftar"] <= v.tgl, (b["no_rm"], v.tgl)
+        assert poli != "Poli Kebidanan dan Kandungan" or b["jk"] == "P", (b["no_rm"], keterangan)
+        assert (poli == "Poli Anak") == (umur < 18) or poli in ("Poli Gigi", "Poli Kebidanan dan Kandungan"), (b["no_rm"], umur, poli)
         dokter = rng.choice(POLI[poli][0])
         if rng.random() < 0.15:
             poli, kk["poli_tidak_baku"] = rng.choice(POLI[poli][1]), kk["poli_tidak_baku"] + 1
@@ -264,6 +276,7 @@ def main():
     assert (register["NIK"] == "").sum() == k["nik_kosong"] + kunci["register"]["pasien_ganda_nik_kosong"]
     assert set(kunjungan["No RM"]) - {""} <= rm_register, "Setiap No RM kunjungan harus ada di register"
     assert len(register) == len(benar) + len(ganda)
+    assert all(b["lahir"] <= b["tgl_daftar"] for b in list(benar.values()) + list(ganda.values())), "Daftar sebelum lahir"
     print(json.dumps({"register": kunci["register"], "kunjungan": kunci["kunjungan"]}, indent=2))
 
 

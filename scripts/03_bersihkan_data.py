@@ -195,8 +195,8 @@ KOLOM_K = list(hasil_k[0])
 tulis_csv(CLEAN / "kunjungan_bersih.csv", KOLOM_K, hasil_k)
 
 # ------------------------------------------------------------------ pemeriksaan hasil (gagal keras kalau ada yang salah)
-assert len(hasil_r) == len(R) == 532 and len(hasil_k) == len(K) == 4261, "jumlah baris berubah"
-assert len({x["No RM"] for x in hasil_r}) == 532
+assert len(hasil_r) == len(R) and len(hasil_k) == len(K), "jumlah baris berubah"
+assert len({x["No RM"] for x in hasil_r}) == len(R)
 for x in hasil_r:
     assert x["Jenis Kelamin"] in ("L", "P") and x["Penjamin"] in KODE_PJ and len(x["Nama Pasien"]) <= 40
     assert len(x["Alamat"]) <= 200 and len(x["No Kartu BPJS"]) <= 25
@@ -263,8 +263,8 @@ lines += ["", "## Hanya ditandai, belum diubah", "",
 lines += [f"| {a} | {b} | {c} |" for a, b, c in tanda]
 lines += ["", "## Belum dikerjakan karena butuh keputusan di luar data", "",
           "- Pemilihan satu kode poli Khanza untuk tiap poli. Data bawaan Khanza punya dua kode untuk Penyakit Dalam, Anak, Kandungan, dan Umum.",
-          "- 8 dokter sistem lama belum ada di tabel `dokter` Khanza.",
-          "- Kolom Keterangan (78 uraian) belum berkode ICD-10, jadi belum bisa masuk ke `diagnosa_pasien`.",
+          f"- {len({r['Dokter'] for r in K})} dokter sistem lama belum ada di tabel `dokter` Khanza.",
+          f"- Kolom Keterangan ({len({r['Keterangan'] for r in K})} uraian) belum berkode ICD-10, jadi belum bisa masuk ke `diagnosa_pasien`.",
           "- 21 dari 23 No RM yang sudah dipakai di Khanza juga dipakai di register lama untuk orang berbeda.",
           "- Kolom wajib `pasien` yang tidak ada di Excel (nama ibu, kelurahan, kecamatan, kabupaten, dan lainnya).", ""]
 (REPO / "docs" / "cleansing-log.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")

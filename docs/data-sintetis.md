@@ -47,9 +47,33 @@ python scripts/01_buat_data_sistem_lama.py
 
 | File | Isi |
 |---|---|
-| `register_pasien_lama.xlsx` | Register pasien, 532 baris (497 pasien unik) |
-| `kunjungan_rawat_jalan_lama.xlsx` | Kunjungan rawat jalan 15 Des 2024 sampai 15 Des 2026, 4.261 baris |
+| `register_pasien_lama.xlsx` | Register pasien, 531 baris (496 pasien unik) |
+| `kunjungan_rawat_jalan_lama.xlsx` | Kunjungan rawat jalan 15 Des 2024 sampai 15 Des 2026, 4.257 baris |
 | `kunci_masalah.json` | Jumlah setiap masalah yang disisipkan, daftar pasien ganda, dan pemetaan ID Synthea ke No RM |
+
+### Dari 562 pasien Synthea ke 531 baris register
+
+Angka di Excel lebih kecil dari hasil Synthea karena dua penyaring, lalu bertambah sedikit karena masalah yang sengaja disisipkan.
+
+| Langkah | Pasien | Kunjungan |
+|---|---:|---:|
+| Hasil Synthea | 562 | 36.732 |
+| Hanya kelas rawat jalan (ambulatory, outpatient, wellness), karena rawat inap dan IGD di luar cakupan | | 32.937 |
+| Hanya 15 Des 2024 sampai 15 Des 2026, tanggal dihitung dalam WIB | | 4.225 |
+| Buang pencatatan surat kematian (`Death Certification`), karena itu bukan pasien berobat | | 4.219 |
+| Pasien yang punya minimal satu kunjungan tersisa | 496 | |
+| Ditambah 35 pasien yang sengaja didaftarkan dua kali dengan No RM baru | 531 baris | |
+| Ditambah 38 baris kunjungan yang sengaja tersimpan dua kali | | 4.257 baris |
+
+Dari 66 pasien yang tidak masuk, 57 sudah meninggal sebelum periode itu (atau di periode itu hanya punya catatan surat kematian), dan 9 masih hidup tetapi tidak berobat jalan dalam 2 tahun terakhir. Lima pasien yang meninggal di tengah periode tetap ada di register, karena mereka berobat sebelum meninggal.
+
+Skrip berhenti dengan error kalau data hasil olahannya tidak masuk akal. Yang diperiksa:
+- setiap kunjungan berada di antara tanggal lahir dan tanggal wafat pasien,
+- tanggal daftar tidak sebelum tanggal lahir dan tidak setelah kunjungan,
+- poli kebidanan hanya untuk perempuan, poli anak hanya untuk umur di bawah 18 tahun,
+- No RM di register unik, NIK 16 digit, dan setiap No RM di kunjungan ada di register.
+
+Pemeriksaan ini ditambahkan pada 18 Des 2026, setelah ditemukan tiga kesalahan di versi pertama. Ada 6 catatan surat kematian yang ikut menjadi kunjungan setelah pasien wafat, 5 kunjungan bayi yang jatuh sehari sebelum lahir karena jam Synthea dibaca dalam UTC, dan 18 pasien yang tanggal daftarnya sebelum tanggal lahir. Setelah diperbaiki, data dibuat ulang dan semua angka di dokumen lain ikut diperbarui.
 
 Cuplikan `register_pasien_lama.xlsx`. NIK kosong, format tanggal lahir, kode jenis kelamin, format No HP, dan nama penjamin terlihat tidak seragam:
 
@@ -72,7 +96,7 @@ Jenis masalah yang sengaja disisipkan:
 
 Jumlah persis tiap masalah ada di `kunci_masalah.json`. File itu dipakai untuk mengecek hasil skrip [`02_profil_kualitas_data.py`](../scripts/02_profil_kualitas_data.py).
 
-Ada juga pasien berbeda yang kebetulan bernama sama (40 pasien). Ini disengaja, karena pasien ganda tidak boleh digabung hanya berdasarkan kemiripan nama.
+Ada juga pasien berbeda yang kebetulan bernama sama (42 pasien). Ini disengaja, karena pasien ganda tidak boleh digabung hanya berdasarkan kemiripan nama.
 
 ## Batasan
 
